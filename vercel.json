@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/lambda/(.*)",
+      "dest": "/api/lambda/$1"
+    }
+  ],
+  "functions": {
+    "app/api/lambda/health/route.ts": {
+      "maxDuration": 10
+    },
+    "app/api/lambda/analytics/route.ts": {
+      "maxDuration": 30
+    }
+  },
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
